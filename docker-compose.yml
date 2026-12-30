@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  innovior-next-app:
+    build: .
+    container_name: innovior_landing_app
+    restart: unless-stopped
+    ports:
+      - "3005:3000"
+    env_file:
+      - .env           
+    environment:
+      - NODE_ENV=production
+    networks:
+      - innovior_landing_network
+
+networks:
+  innovior_landing_network:
+    driver: bridge
